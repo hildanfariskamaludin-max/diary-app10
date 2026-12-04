@@ -1,0 +1,24 @@
+CREATE DATABASE IF NOT EXISTS diary_app10
+    CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+
+USE diary_app10;
+
+CREATE TABLE IF NOT EXISTS users (
+   id INT AUTO_INCREMENT PRIMARY KEY,
+   name VARCHAR(100) NOT NULL,
+   email VARCHAR(254) NOT NULL UNIQUE,
+   password_hash VARCHAR(255) NOT NULL,
+   created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE IF NOT EXISTS diaries (
+   id INT AUTO_INCREMENT PRIMARY KEY,
+   user_id INT NOT NULL,
+   title VARCHAR(150) NOT NULL,
+   diary_date DATE NOT NULL,
+   body TEXT NOT NULL,
+   mood VARCHAR(20) NOT NULL DEFAULT ' ',
+   created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+   FOREIGN KEY (user_id) REFERENCES users(id),
+   INDEX idx_owner (user_id, id)
+);
